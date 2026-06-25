@@ -1,0 +1,4 @@
+[wokwi]
+version = 1
+firmware = "msoft_timer_test.elf"
+elf = "msoft_timer_test.elf"

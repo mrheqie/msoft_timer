@@ -1,0 +1,58 @@
+{
+    "version": 1,
+    "author": "MSoft Timer Test",
+    "editor": "wokwi",
+    "parts": [
+        {
+            "type": "board-stm32-bluepill",
+            "id": "board",
+            "top": 0,
+            "left": 0,
+            "attrs": {}
+        },
+        {
+            "type": "wokwi-led",
+            "id": "led_green",
+            "top": -120,
+            "left": 240,
+            "attrs": { "color": "green" }
+        },
+        {
+            "type": "wokwi-led",
+            "id": "led_yellow",
+            "top": -50,
+            "left": 240,
+            "attrs": { "color": "yellow" }
+        },
+        {
+            "type": "wokwi-resistor",
+            "id": "r_green",
+            "top": -100,
+            "left": 200,
+            "attrs": { "resistance": "220" },
+            "rotate": 90
+        },
+        {
+            "type": "wokwi-resistor",
+            "id": "r_yellow",
+            "top": -30,
+            "left": 200,
+            "attrs": { "resistance": "220" },
+            "rotate": 90
+        }
+    ],
+    "connections": [
+        ["board:A9", "$serialMonitor:RX", "", []],
+        ["board:A10", "$serialMonitor:TX", "", []],
+        ["board:A0", "led_green:A", "green", []],
+        ["led_green:C", "r_green:1", "green", []],
+        ["r_green:2", "board:GND", "black", []],
+        ["board:A1", "led_yellow:A", "yellow", []],
+        ["led_yellow:C", "r_yellow:1", "yellow", []],
+        ["r_yellow:2", "board:GND", "black", []]
+    ],
+    "serialMonitor": {
+        "display": "always"
+    },
+    "dependencies": {}
+}
